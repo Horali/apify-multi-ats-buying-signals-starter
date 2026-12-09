@@ -1,0 +1,4 @@
+companySlug,atsPlatform,title,hiringCategory,seniority,salaryMin,salaryMax,salaryCurrency,techStackTags,complianceTags,isRemote
+linear,ashby,Senior / Staff Fullstack Engineer,engineering,staff_principal,220000,260000,USD,TypeScript|GraphQL,SOC 2,true
+stripe,greenhouse,Enterprise Account Executive,sales_gtm,mid,165000,225000,USD,Salesforce|Snowflake,,false
+personio,personio,Senior Security Engineer,security_infra,senior,,,,Kubernetes,ISO 27001|SOC 2,false

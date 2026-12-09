@@ -1,0 +1,25 @@
+name: Weekly Multi-ATS Hiring & Tech-Stack Buying Signals
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * 1"
+
+jobs:
+  ats-buying-signals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout starter repo
+        uses: actions/checkout@v4
+
+      - name: Set up Apify CLI
+        uses: apify/setup-apify-cli-action@v1
+        with:
+          token: ${{ secrets.APIFY_TOKEN }}
+
+      - name: Run datapipes/ats-company-jobs-scraper
+        run: |
+          apify call datapipes/ats-company-jobs-scraper \
+            --memory=256 \
+            --max-total-charge-usd=0.50 \
+            --input='{"targets":["ashby:linear","greenhouse:stripe","personio:personio","lever-eu:siteimprove","rippling:rippling"],"keywords":["engineer","sales","security"],"outputMode":"jobs","maxJobsPerCompany":15,"maxTotalJobs":50}'
